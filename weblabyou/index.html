@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horror Scene</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(to top,#000000,#0f2027,#203a43);
+}
+
+/* Moon */
+.moon{
+    position:absolute;
+    top:60px;
+    right:120px;
+    width:100px;
+    height:100px;
+    background:#ddd;
+    border-radius:50%;
+    box-shadow:0 0 40px white;
+    animation:moonMove 20s linear infinite alternate;
+}
+
+@keyframes moonMove{
+    0%{transform:translateY(0px);}
+    100%{transform:translateY(30px);}
+}
+
+/* Fog */
+.fog{
+    position:absolute;
+    bottom:0;
+    width:200%;
+    height:200px;
+    background:rgba(255,255,255,0.05);
+    animation:fogMove 25s linear infinite;
+}
+
+@keyframes fogMove{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+}
+
+/* Trees */
+.tree{
+    position:absolute;
+    bottom:0;
+    width:0;
+    height:0;
+    border-left:40px solid transparent;
+    border-right:40px solid transparent;
+    border-bottom:150px solid #0b1d13;
+}
+
+.tree:nth-child(1){left:100px;}
+.tree:nth-child(2){left:300px;}
+.tree:nth-child(3){left:500px;}
+.tree:nth-child(4){left:700px;}
+
+/* Ghost */
+.ghost{
+    position:absolute;
+    bottom:120px;
+    left:-100px;
+    width:60px;
+    height:80px;
+    background:rgba(255,255,255,0.7);
+    border-radius:50% 50% 0 0;
+    animation:ghostMove 18s linear infinite;
+}
+
+@keyframes ghostMove{
+    0%{left:-100px;}
+    100%{left:110%;}
+}
+
+/* Lightning */
+.flash{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:white;
+    opacity:0;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="tree"></div>
+<div class="tree"></div>
+<div class="tree"></div>
+<div class="tree"></div>
+
+<div class="ghost"></div>
+<div class="fog"></div>
+<div class="flash" id="flash"></div>
+
+<script>
+function lightning(){
+    const flash = document.getElementById("flash");
+    flash.style.opacity = "0.8";
+    setTimeout(()=>{
+        flash.style.opacity = "0";
+    },100);
+}
+
+setInterval(()=>{
+    if(Math.random() > 0.6){
+        lightning();
+    }
+},4000);
+</script>
+
+</body>
+</html>
